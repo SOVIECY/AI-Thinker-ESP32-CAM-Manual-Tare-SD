@@ -31,7 +31,7 @@ The system supports manual tare configuration, configurable weight offsets, load
 * 4× Load cells (tested)
 * microSD card
 * Connecting wires
-* ESP32-CAM-MB (programmer and power supply board)
+* ESP32-CAM-MB (recommended programmer and 5V power supply)
 
 ## Hardware Connections
 
@@ -39,15 +39,11 @@ Connect the components according to the following table.
 
 | Component | Pin | ESP32-CAM GPIO | Description |
 | :--- | :--- | :---: | :--- |
-| USB Programmer | 5V | — | 5V power supply (split via Wago to ESP32 & HX711) |
-| USB Programmer | GND | — | Common ground (split via Wago to ESP32 & HX711) |
-| USB Programmer | GND | GPIO 0 | Flash mode pin (**disconnect after uploading code**) |
-| USB Programmer | TX / RX | GPIO 1 / 3 | Serial communication and code upload |
-| HX711 Amplifier | DOUT | GPIO 13 | Data output |
+| HX711 Amplifier | DOUT | GPIO 13 | Data output (DT) |
 | HX711 Amplifier | SCK | GPIO 4 | Clock signal |
-| HX711 Amplifier | VCC | — | Power input (from Wago 5V) |
-| HX711 Amplifier | GND | — | Ground (from Wago GND) |
-| 4× Load Cells | E+, E-, A+, A- | — | Bridge connections via junction box |
+| HX711 Amplifier | VCC | 5V | Power supply |
+| HX711 Amplifier | GND | GND | Ground |
+| 4× Load Cells | E+, E-, A+, A- | — | Bridge connections (via junction box) |
 
 ## Installation
 
@@ -241,13 +237,3 @@ GPIO 33
 The LED is initialized when the system starts.
 
 If the microSD card cannot be mounted, the LED enters a continuous blinking state.
-
-## Project Structure
-
-```text
-AI-Thinker-ESP32-CAM-Manual-Tare-SD/
-│
-├── AI-Thinker-ESP32-CAM-Manual-Tare-SD.ino
-├── README.md
-└── .gitignore
-```
